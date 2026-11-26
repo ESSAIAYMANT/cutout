@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "beui": {
+      "source": "starc007/ui-components",
+      "commit": "ffe49c3be9bd61582ba588d11b15e50c90744e4b",
+      "sourceType": "github",
+      "skillPath": "skills/beui/SKILL.md",
+      "computedHash": "2ff0d554b55cc54a70f2e9e9f9d6bc455b25fab3054c7b9db30c2e56e957348b"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c"
+    }
+  }
+}

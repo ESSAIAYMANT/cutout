@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Cutout palette — "amberlith on a light table".
+  Amberlith is the orange masking film pre-press artists cut by hand to
+  isolate a subject; it's the one accent. Everything else is quiet ink.
+    ink        #121B26  page
+    panel      #182332  raised surfaces
+    line       #273547  hairlines, inputs
+    paper      #E7EBF0  text
+    fog        #8D9BAC  secondary text
+    amberlith  #F2A03D  accent / primary action
+*/
+@theme inline {
+  --font-sans: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: #121b26;
+  --color-panel: #182332;
+  --color-line: #273547;
+  --color-paper: #e7ebf0;
+  --color-fog: #8d9bac;
+  --color-amber: #f2a03d;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --color-border-strong: var(--border-strong);
+    --color-neon: var(--neon);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --animate-marquee: marquee 30s linear infinite;
+    --animate-marquee-vertical: marquee-vertical 30s linear infinite;
+    --animate-shimmer: shimmer 2.5s linear infinite;
+    --color-glass-thin-bg: var(--glass-thin-bg);
+    --color-glass-strong-bg: var(--glass-strong-bg);
+    --color-glass-border: var(--glass-border);
+    --color-glass-bg: var(--glass-bg);
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+        }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 1rem)));
+        }
+    }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+        }
+  to {
+    transform: translateY(calc(-100% - var(--gap, 1rem)));
+        }
+    }
+  @keyframes shimmer {
+  from {
+    background-position: 200% 0;
+        }
+  to {
+    background-position: -200% 0;
+        }
+    }
+}
+
+:root {
+    --border-strong: oklch(15% 0 0 / 0.12);
+    --neon: oklch(80% 0.22 145);
+    --success: oklch(70% 0.18 155);
+    --warning: oklch(78% 0.18 75);
+    --glass-bg: oklch(99% 0 0 / 0.55);
+    --glass-border: oklch(15% 0 0 / 0.08);
+    --glass-strong-bg: rgb(255 255 255 / 0.7);
+    --glass-thin-bg: rgb(255 255 255 / 0.45);
+}
+
+.dark {
+    --background: #121b26;
+    --foreground: #e7ebf0;
+    --card: #182332;
+    --card-foreground: #e7ebf0;
+    --popover: #1c2838;
+    --popover-foreground: #e7ebf0;
+    --primary: #f2a03d;
+    --primary-foreground: #1d1205;
+    --secondary: #1f2c3d;
+    --secondary-foreground: #e7ebf0;
+    --muted: #1f2c3d;
+    --muted-foreground: #8d9bac;
+    --accent: #223144;
+    --accent-foreground: #e7ebf0;
+    --destructive: #ff6b5e;
+    --border: #273547;
+    --input: #273547;
+    --ring: #f2a03d;
+    --border-strong: rgb(255 255 255 / 0.1);
+    --neon: oklch(80% 0.22 145);
+    --success: oklch(70% 0.18 155);
+    --warning: oklch(78% 0.18 75);
+    --glass-bg: rgb(28 28 28 / 0.55);
+    --glass-border: rgb(255 255 255 / 0.08);
+    --glass-strong-bg: rgb(28 28 28 / 0.6);
+    --glass-thin-bg: rgb(21 21 21 / 0.45);
+}
+
+@utility scrollbar-hide {
+  &::-webkit-scrollbar {
+    display: none;
+    }
+    scrollbar-width: none;
+}
+
+@utility mask-radial-fade {
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+}
+
+@utility mask-b-fade {
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+
+@utility glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 60px -24px rgb(0 0 0 / 0.45);
+}
+
+@utility glass-strong {
+    background: var(--glass-strong-bg);
+    backdrop-filter: blur(16px);
+}
+
+@utility glass-thin {
+    background: var(--glass-thin-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+}
+
+@utility press {
+    transition: transform 120ms var(--ease-out);
+  &:active {
+    transform: scale(0.97);
+    }
+}
+
+/* ---------- Cutout app layer ---------- */
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "tnum";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The light-table sheet: classic light checkerboard so cut edges read clearly. */
+@utility checker {
+  background-color: #eef1f5;
+  background-image:
+    linear-gradient(45deg, #d3d9e0 25%, transparent 25%),
+    linear-gradient(-45deg, #d3d9e0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d3d9e0 75%),
+    linear-gradient(-45deg, transparent 75%, #d3d9e0 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Amberlith scan beam shown while the subject is being isolated. */
+@keyframes scan {
+  0% { transform: translateY(-10%); }
+  100% { transform: translateY(1000%); }
+}
+@utility scan-beam {
+  animation: scan 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-beam { animation: none; opacity: 0.6; }
+}
+
+:focus-visible {
+  outline-color: var(--ring);
+}
