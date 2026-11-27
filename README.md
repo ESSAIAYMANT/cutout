@@ -158,3 +158,4 @@ Errors return `{"error": {"code": "...", "message": "..."}}`:
 
 `backend/.env` holds the real key and is git-ignored. If this key has ever been shared in
 plain text (chat, email, a commit), rotate it from your remove.bg dashboard.
+"# cutout" 
